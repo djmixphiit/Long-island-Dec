@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Long Island 2.0 - PowerPoint Style</title>
+    <style>
+        body {
+            font-family: 'Calibri', 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f5f5f5;
+        }
+        
+        .slide {
+            width: 10in;
+            height: 7.5in;
+            margin: 20px auto;
+            background: white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            page-break-after: always;
+            position: relative;
+        }
+        
+        .slide-header {
+            background: linear-gradient(135deg, #e11d48, #7c3aed);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .slide-header h1 {
+            font-size: 48px;
+            font-weight: bold;
+            margin: 0;
+            text-transform: uppercase;
+        }
+        
+        .slide-header h2 {
+            font-size: 36px;
+            font-weight: bold;
+            margin: 10px 0;
+            color: #f59e0b;
+        }
+        
+        .slide-content {
+            padding: 40px;
+            flex-grow: 1;
+        }
+        
+        .title-slide {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .title-slide h1 {
+            font-size: 72px;
+            font-weight: bold;
+            color: #e11d48;
+            margin: 20px 0;
+            text-transform: uppercase;
+        }
+        
+        .title-slide h2 {
+            font-size: 48px;
+            color: #f59e0b;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+        
+        .title-slide h3 {
+            font-size: 36px;
+            color: #7c3aed;
+            margin: 20px 0;
+        }
+        
+        .stats-row {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+        }
+        
+        .stat-box {
+            text-align: center;
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 10px;
+            border: 3px solid #e11d48;
+            min-width: 150px;
+        }
+        
+        .stat-number {
+            font-size: 36px;
+            font-weight: bold;
+            color: #e11d48;
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: #64748b;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        
+        .two-column {
+            display: flex;
+            gap: 40px;
+        }
+        
+        .column {
+            flex: 1;
+        }
+        
+        .package-box {
+            background: linear-gradient(135deg, #e11d48, #7c3aed);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .package-title {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+        
+        .package-price {
+            font-size: 48px;
+            font-weight: bold;
+            color: #f59e0b;
+            margin-bottom: 20px;
+        }
+        
+        .benefits {
+            text-align: left;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+        
+        .benefits li {
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .slide-title {
+            font-size: 48px;
+            font-weight: bold;
+            color: #e11d48;
+            text-align: center;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            border-bottom: 5px solid #e11d48;
+            padding-bottom: 20px;
+        }
+        
+        .highlight-box {
+            background: #f59e0b;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        
+        .contact-box {
+            background: #1e293b;
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .contact-box h3 {
+            color: #f59e0b;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+        
+        .contact-grid {
+            display: flex;
+            justify-content: space-around;
+            gap: 20px;
+        }
+        
+        .contact-item {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        ul li::before {
+            content: "✓";
+            color: #f59e0b;
+            font-weight: bold;
+            font-size: 20px;
+            margin-right: 10px;
+        }
+        
+        .success-metric {
+            background: #10b981;
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .metric-value {
+            font-size: 42px;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .metric-label {
+            font-size: 16px;
+            font-weight: bold;
+        }
+        
+        @media print {
+            body { margin: 0; }
+            .slide { 
+                box-shadow: none; 
+                margin: 0;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Slide 1: Title -->
+    <div class="slide">
+        <div class="slide-content title-slide">
+            <h1>LONG ISLAND 2.0</h1>
+            <h2>SIP. VIBE. REPEAT.</h2>
+            <h3>The Ultimate Party + Music Festival Experience</h3>
+            
+            <div style="font-size: 28px; color: #1e293b; margin: 30px 0;">
+                <strong>December 6, 2025 • D'Lord's Grill Lounge • Lagos</strong>
+            </div>
+            
+            <div style="font-size: 20px; color: #64748b; margin-bottom: 40px;">
+                Presented by: HypeMc Yinkiss • John Cubana • DJ Mixphiit
+            </div>
+            
+            <div class="stats-row">
+                <div class="stat-box">
+                    <span class="stat-number">1,500+</span>
+                    <span class="stat-label">Attendees</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">10</span>
+                    <span class="stat-label">Hours</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">₦8M+</span>
+                    <span class="stat-label">Value</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 2: Event Overview -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2 class="slide-title">EVENT OVERVIEW</h2>
+            
+            <div class="two-column">
+                <div class="column">
+                    <div class="stat-box" style="margin-bottom: 30px;">
+                        <h3 style="color: #e11d48; margin-bottom: 15px;">📅 EVENT DETAILS</h3>
+                        <p><strong>Date:</strong> December 6, 2025<br>
+                        <strong>Time:</strong> Saturday Night<br>
+                        <strong>Duration:</strong> 10 Hours<br>
+                        <strong>Location:</strong> D'Lord's Grill Lounge, Lagos</p>
+                    </div>
+                    
+                    <div class="stat-box">
+                        <h3 style="color: #e11d48; margin-bottom: 15px;">🎯 TARGET AUDIENCE</h3>
+                        <p><strong>1,500+ Premium Party Rockers</strong><br>
+                        Ages 18-65 • Diverse Demographics<br>
+                        70% Millennials & Gen Z<br>
+                        30% Established Professionals</p>
+                    </div>
+                </div>
+                
+                <div class="column">
+                    <div class="stat-box" style="margin-bottom: 30px;">
+                        <h3 style="color: #e11d48; margin-bottom: 15px;">🎪 EXPERIENCE</h3>
+                        <ul>
+                            <li>Premium Drinks (Tequila, Wine, VSOPs)</li>
+                            <li>A-List Artist Performances</li>
+                            <li>Live Music Multiple Stages</li>
+                            <li>Interactive Brand Experiences</li>
+                            <li>VIP Lounge Areas</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="stat-box">
+                        <h3 style="color: #e11d48; margin-bottom: 15px;">👥 AUDIENCE SEGMENTS</h3>
+                        <ul style="font-size: 14px;">
+                            <li>Music Lovers & Festival Enthusiasts</li>
+                            <li>Nightlife Professionals</li>
+                            <li>Content Creators & Influencers</li>
+                            <li>Young Executives & Entrepreneurs</li>
+                            <li>F&B Industry Professionals</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 3: Sponsorship Packages -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2 class="slide-title">SPONSORSHIP PACKAGES</h2>
+            
+            <div class="package-box">
+                <div class="package-title">👑 TITLE SPONSOR</div>
+                <div class="package-price">₦5,000,000</div>
+                <div style="font-size: 18px; margin-bottom: 20px;">
+                    <strong>Event naming rights (Long Island 2.0 Presented by [Your Company])</strong>
+                </div>
+                <div class="benefits">
+                    <div class="two-column">
+                        <ul>
+                            <li>Logo on all marketing materials</li>
+                            <li>Dedicated social media posts</li>
+                            <li>Branded activation area/booth</li>
+                            <li>VIP tickets with exclusive access</li>
+                        </ul>
+                        <ul>
+                            <li>Speaking opportunity at event</li>
+                            <li>Content rights and analytics</li>
+                            <li>Exclusive mixology workshop sponsorship</li>
+                            <li>Premium brand positioning</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="two-column">
+                <div class="package-box">
+                    <div class="package-title">⭐ HEADLINER</div>
+                    <div class="package-price">₦3,000,000</div>
+                    <div class="benefits">
+                        <ul>
+                            <li>Logo on main materials</li>
+                            <li>Featured promotional posts</li>
+                            <li>Branded venue area</li>
+                            <li>VIP tickets & access</li>
+                            <li>Event photos for brand use</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="package-box">
+                    <div class="package-title">🎵 SUPPORTING</div>
+                    <div class="package-price">₦1,000,000</div>
+                    <div class="benefits">
+                        <ul>
+                            <li>Logo on event materials</li>
+                            <li>Social media mentions</li>
+                            <li>Small branded area</li>
+                            <li>General admission tickets</li>
+                            <li>Brand visibility</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 4: Marketing Reach -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2 class="slide-title">MARKETING REACH & ROI</h2>
+            
+            <div class="stats-row">
+                <div class="stat-box">
+                    <span class="stat-number">1,500+</span>
+                    <span class="stat-label">Party Rockers</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">20,000+</span>
+                    <span class="stat-label">Impressions</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">10,000+</span>
+                    <span class="stat-label">Engagements</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">4,000+</span>
+                    <span class="stat-label">Prospects</span>
+                </div>
+            </div>
+            
+            <div class="two-column">
+                <div class="column">
+                    <div class="stat-box">
+                        <h3 style="color: #e11d48; margin-bottom: 15px;">📱 DIGITAL TAKEOVER</h3>
+                        <ul>
+                            <li>Instagram, TikTok, Twitter, Facebook</li>
+                            <li>Massive social media campaigns</li>
+                            <li>Influencer partnerships</li>
+                            <li>Live streaming coverage</li>
+                            <li>User-generated content</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="column">
+                    <div class="stat-box">
+                        <h3 style="color: #e11d48; margin-bottom: 15px;">📺 MULTI-PLATFORM</h3>
+                        <ul>
+                            <li>Radio & TV coverage</li>
+                            <li>Celebrity endorsements</li>
+                            <li>Street marketing campaigns</li>
+                            <li>Real-time event coverage</li>
+                            <li>Grassroots promotion</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="highlight-box">
+                🎯 GUARANTEED 3X ROI • 100% SPONSOR SATISFACTION • DIRECT CUSTOMER ACQUISITION
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 5: Success Stories -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2 class="slide-title">PROVEN SUCCESS</h2>
+            
+            <div class="highlight-box" style="background: #10b981; margin-bottom: 30px;">
+                "The energy was INSANE! Our brand got more visibility in one night than 6 months of regular advertising!" - Previous Title Sponsor
+            </div>
+            
+            <div class="stats-row">
+                <div class="success-metric">
+                    <span class="metric-value">1,000+</span>
+                    <span class="metric-label">Long Island 1.0 Attendees</span>
+                </div>
+                <div class="success-metric">
+                    <span class="metric-value">₦2M+</span>
+                    <span class="metric-label">Sponsor ROI Achieved</span>
+                </div>
+                <div class="success-metric">
+                    <span class="metric-value">100%</span>
+                    <span class="metric-label">Satisfaction Rate</span>
+                </div>
+            </div>
+            
+            <div class="two-column">
+                <div class="column">
+                    <div class="stat-box">
+                        <h3 style="color: #10b981;">🍺 KUEMMERLING</h3>
+                        <p><strong>300% brand recognition boost</strong><br>Premium spirits partner</p>
+                    </div>
+                    
+                    <div class="stat-box">
+                        <h3 style="color: #10b981;">👑 KINGRUNNERS</h3>
+                        <p><strong>500K+ social impressions</strong><br>Entertainment powerhouse</p>
+                    </div>
+                </div>
+                
+                <div class="column">
+                    <div class="stat-box">
+                        <h3 style="color: #10b981;">🍸 CUBANA</h3>
+                        <p><strong>₦800K direct sales boost</strong><br>Lifestyle brand leader</p>
+                    </div>
+                    
+                    <div class="stat-box">
+                        <h3 style="color: #e11d48;">🎯 YOUR BRAND NEXT!</h3>
+                        <p><strong>Join the elite circle</strong><br>Don't miss Lagos' biggest opportunity</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 6: Call to Action -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2 class="slide-title">READY TO DOMINATE LAGOS?</h2>
+            
+            <div style="text-align: center; margin-bottom: 40px;">
+                <h3 style="font-size: 36px; color: #e11d48; margin-bottom: 20px;">THE PARTY STARTS WITH OR WITHOUT YOU</h3>
+                <p style="font-size: 24px; color: #64748b;">But it's SO much better when your brand is part of the magic!</p>
+            </div>
+            
+            <div class="stats-row">
+                <div class="stat-box" style="border-color: #f59e0b;">
+                    <span class="stat-number" style="color: #f59e0b;">48</span>
+                    <span class="stat-label">Hours to Decide</span>
+                </div>
+                <div class="stat-box" style="border-color: #f59e0b;">
+                    <span class="stat-number" style="color: #f59e0b;">3</span>
+                    <span class="stat-label">Title Slots Left</span>
+                </div>
+                <div class="stat-box" style="border-color: #f59e0b;">
+                    <span class="stat-number" style="color: #f59e0b;">∞</span>
+                    <span class="stat-label">Regret if You Miss</span>
+                </div>
+            </div>
+            
+            <div class="contact-box">
+                <h3>🔥 CALL NOW & SECURE YOUR SPOT!</h3>
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        📞 +234 812 461 5767<br>
+                        <small>HypeMc Yinkiss - Instant Response</small>
+                    </div>
+                    <div class="contact-item">
+                        📧 longislanders520@gmail.com<br>
+                        <small>24-hour proposal delivery</small>
+                    </div>
+                    <div class="contact-item">
+                        📱 @kingrunners<br>
+                        <small>Exclusive updates daily</small>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 30px; font-size: 20px; color: #f59e0b;">
+                    <strong>⚠️ Don't miss out on the most talked-about event of the year! ⚠️</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

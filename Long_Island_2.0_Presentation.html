@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Long Island 2.0 - Sponsorship Presentation</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #1e293b;
+            background: #ffffff;
+        }
+        
+        .slide {
+            width: 8.5in;
+            height: 11in;
+            margin: 0 auto 2rem;
+            padding: 1in;
+            background: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            page-break-after: always;
+            position: relative;
+        }
+        
+        .slide:last-child {
+            page-break-after: avoid;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #e11d48 0%, #7c3aed 100%);
+            color: white;
+            padding: 2rem;
+            margin: -1in -1in 2rem -1in;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .header .tagline {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #f59e0b;
+        }
+        
+        .header .subtitle {
+            font-size: 1.2rem;
+            margin-top: 1rem;
+            opacity: 0.9;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #e11d48;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 3px solid #e11d48;
+            padding-bottom: 0.5rem;
+        }
+        
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .info-box {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid #e11d48;
+        }
+        
+        .info-box h3 {
+            color: #e11d48;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .package-card {
+            background: linear-gradient(135deg, #e11d48 0%, #7c3aed 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        
+        .package-card.featured::before {
+            content: "MOST VALUE";
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            background: #f59e0b;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        
+        .package-title {
+            font-size: 1.8rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+        
+        .package-price {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #f59e0b;
+            margin-bottom: 1rem;
+        }
+        
+        .benefits-list {
+            list-style: none;
+            margin-top: 1rem;
+        }
+        
+        .benefits-list li {
+            padding: 0.5rem 0;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .benefits-list li::before {
+            content: "✓";
+            color: #f59e0b;
+            font-weight: 900;
+            font-size: 1.2rem;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .stat-box {
+            text-align: center;
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 2px solid #e11d48;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #e11d48;
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #64748b;
+            text-transform: uppercase;
+        }
+        
+        .contact-info {
+            background: #1e293b;
+            color: white;
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            margin-top: 2rem;
+        }
+        
+        .contact-info h3 {
+            color: #f59e0b;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-details {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .contact-item {
+            font-weight: 600;
+        }
+        
+        @media print {
+            body { margin: 0; }
+            .slide { 
+                box-shadow: none; 
+                margin-bottom: 0;
+                page-break-inside: avoid;
+            }
+        }
+        
+        .audience-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .audience-card {
+            background: #f8fafc;
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid #7c3aed;
+            text-align: center;
+        }
+        
+        .audience-card h4 {
+            color: #7c3aed;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .timeline {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+        }
+        
+        .timeline h4 {
+            color: #e11d48;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .success-metrics {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .metric-card {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+        
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: 900;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Slide 1: Title Slide -->
+    <div class="slide">
+        <div class="header">
+            <h1>Long Island 2.0</h1>
+            <div class="tagline">SIP. VIBE. REPEAT.</div>
+            <div class="subtitle">The Ultimate Party + Music Festival Experience</div>
+            <div style="margin-top: 2rem; font-size: 1.1rem;">
+                <strong>December 6, 2025 • D'Lord's Grill Lounge • Lagos</strong>
+            </div>
+            <div style="margin-top: 1rem; font-size: 1rem;">
+                Presented by: HypeMc Yinkiss • John Cubana • DJ Mixphiit
+            </div>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-box">
+                <span class="stat-number">1,500+</span>
+                <span class="stat-label">Expected Attendees</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-number">10</span>
+                <span class="stat-label">Hours Entertainment</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-number">Dec 6</span>
+                <span class="stat-label">Saturday Night</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-number">₦8M+</span>
+                <span class="stat-label">Sponsorship Value</span>
+            </div>
+        </div>
+        
+        <div class="contact-info">
+            <h3>Ready to Partner With Us?</h3>
+            <div class="contact-details">
+                <div class="contact-item">📞 +234 812 461 5767</div>
+                <div class="contact-item">📧 longislanders520@gmail.com</div>
+                <div class="contact-item">📱 @kingrunners</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 2: Event Overview -->
+    <div class="slide">
+        <h2 class="section-title">Event Overview</h2>
+        
+        <div class="two-column">
+            <div>
+                <div class="info-box">
+                    <h3>📅 Date & Time</h3>
+                    <p><strong>December 6, 2025</strong><br>Saturday Night<br>10 Hours of Entertainment</p>
+                </div>
+                
+                <div class="info-box">
+                    <h3>📍 Location</h3>
+                    <p><strong>D'Lord's Grill Lounge</strong><br>Maryland, Lagos<br>Premium Venue</p>
+                </div>
+            </div>
+            
+            <div>
+                <div class="info-box">
+                    <h3>👥 Audience</h3>
+                    <p><strong>1,500+ Premium Party Rockers</strong><br>Ages 18-65<br>Diverse Demographics</p>
+                </div>
+                
+                <div class="info-box">
+                    <h3>🎯 Concept</h3>
+                    <p><strong>Lagos December Experience</strong><br>Premium Drinks • A-List Artists<br>Interactive Experiences</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="timeline">
+            <h4>Event Concept</h4>
+            <p>Long Island 2.0 captures the spirit of Lagos December - the global hotspot for African entertainment. This premium, sponsor-integrated event brings together great party rockers for 10 hours of entertainment featuring premium drinks (tequila, wine, VSOPs, cocktails), A-list artiste performances, live music across multiple stages, and interactive experiences in a sophisticated, high-energy atmosphere.</p>
+        </div>
+        
+        <div class="audience-grid">
+            <div class="audience-card">
+                <h4>🎵 Music Lovers</h4>
+                <p>Concert-goers & festival enthusiasts</p>
+            </div>
+            <div class="audience-card">
+                <h4>🍸 Nightlife Pros</h4>
+                <p>Premium party crowd & club regulars</p>
+            </div>
+            <div class="audience-card">
+                <h4>📸 Influencers</h4>
+                <p>Content creators & social media stars</p>
+            </div>
+            <div class="audience-card">
+                <h4>💼 Professionals</h4>
+                <p>Young executives & entrepreneurs</p>
+            </div>
+            <div class="audience-card">
+                <h4>🍽️ F&B Industry</h4>
+                <p>Restaurant & hospitality professionals</p>
+            </div>
+            <div class="audience-card">
+                <h4>🌟 Demographics</h4>
+                <p>70% millennials & Gen Z<br>30% established professionals</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 3: Sponsorship Packages -->
+    <div class="slide">
+        <h2 class="section-title">Sponsorship Packages</h2>
+        
+        <div class="package-card featured">
+            <div class="package-title">👑 Title Sponsor</div>
+            <div class="package-price">₦5,000,000</div>
+            <p><strong>Event naming rights (Long Island 2.0 Presented by [Your Company])</strong></p>
+            <ul class="benefits-list">
+                <li>Logo on all marketing materials</li>
+                <li>Dedicated social media posts</li>
+                <li>Branded activation area/booth</li>
+                <li>VIP tickets with exclusive access</li>
+                <li>Speaking opportunity at event</li>
+                <li>Content rights and analytics</li>
+                <li>Exclusive mixology workshop sponsorship</li>
+            </ul>
+        </div>
+        
+        <div class="two-column">
+            <div class="package-card">
+                <div class="package-title">⭐ Headliner Sponsor</div>
+                <div class="package-price">₦3,000,000</div>
+                <p><strong>Premium brand positioning with significant visibility</strong></p>
+                <ul class="benefits-list">
+                    <li>Logo on main marketing materials</li>
+                    <li>Featured in promotional posts</li>
+                    <li>Branded area/booth at venue</li>
+                    <li>VIP tickets with special access</li>
+                    <li>Event photos for brand use</li>
+                    <li>Co-branded cocktail menu placement</li>
+                </ul>
+            </div>
+            
+            <div class="package-card">
+                <div class="package-title">🎵 Supporting Act</div>
+                <div class="package-price">₦1,000,000</div>
+                <p><strong>Essential brand visibility package</strong></p>
+                <ul class="benefits-list">
+                    <li>Logo on event materials</li>
+                    <li>Mention in social media posts</li>
+                    <li>Small branded area at venue</li>
+                    <li>General admission tickets</li>
+                    <li>Brand visibility throughout event</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 4: Marketing Reach & ROI -->
+    <div class="slide">
+        <h2 class="section-title">Marketing Reach & ROI</h2>
+        
+        <div class="stats-grid">
+            <div class="stat-box">
+                <span class="stat-number">1,500+</span>
+                <span class="stat-label">Party Rockers</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-number">20,000+</span>
+                <span class="stat-label">Total Impressions</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-number">10,000+</span>
+                <span class="stat-label">Engagements</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-number">4,000+</span>
+                <span class="stat-label">Prospects</span>
+            </div>
+        </div>
+        
+        <div class="two-column">
+            <div>
+                <div class="info-box">
+                    <h3>📱 Digital Takeover</h3>
+                    <ul>
+                        <li>Instagram, TikTok, Twitter, Facebook</li>
+                        <li>Massive social media campaigns</li>
+                        <li>Influencer partnerships</li>
+                        <li>Live streaming coverage</li>
+                    </ul>
+                </div>
+                
+                <div class="info-box">
+                    <h3>📺 Traditional Media</h3>
+                    <ul>
+                        <li>Radio & TV coverage</li>
+                        <li>Celebrity endorsements</li>
+                        <li>Street marketing campaigns</li>
+                        <li>Real-time event coverage</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div>
+                <div class="info-box">
+                    <h3>🎯 Target Demographics</h3>
+                    <ul>
+                        <li><strong>Ages 18-65:</strong> Diverse range</li>
+                        <li><strong>70%</strong> Millennials & Gen Z</li>
+                        <li><strong>30%</strong> Established professionals</li>
+                        <li><strong>Premium audience</strong> with high engagement</li>
+                    </ul>
+                </div>
+                
+                <div class="info-box">
+                    <h3>💰 ROI Guarantees</h3>
+                    <ul>
+                        <li><strong>500+</strong> User-generated content pieces</li>
+                        <li><strong>10K+</strong> Social media reach</li>
+                        <li><strong>Direct</strong> customer acquisition</li>
+                        <li><strong>3X</strong> Average return on investment</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="timeline">
+            <h4>Multi-Platform Marketing Strategy</h4>
+            <p>Your brand will dominate Lagos December through our comprehensive marketing approach across digital platforms, traditional media, influencer networks, and grassroots campaigns. We guarantee massive visibility during Lagos' peak party season.</p>
+        </div>
+    </div>
+
+    <!-- Slide 5: Success Stories -->
+    <div class="slide">
+        <h2 class="section-title">Proven Track Record</h2>
+        
+        <div class="info-box" style="margin-bottom: 2rem;">
+            <h3>🏆 Long Island 1.0 Results</h3>
+            <p><em>"The energy was INSANE! Our brand got more visibility in one night than 6 months of regular advertising. We're definitely sponsoring again!"</em> - Previous Title Sponsor</p>
+        </div>
+        
+        <div class="success-metrics">
+            <div class="metric-card">
+                <span class="metric-value">1,000+</span>
+                <span>Party Rockers Attended</span>
+            </div>
+            <div class="metric-card">
+                <span class="metric-value">₦2M+</span>
+                <span>Sponsor ROI Achieved</span>
+            </div>
+            <div class="metric-card">
+                <span class="metric-value">100%</span>
+                <span>Sponsor Satisfaction</span>
+            </div>
+            <div class="metric-card">
+                <span class="metric-value">3X</span>
+                <span>Average ROI</span>
+            </div>
+        </div>
+        
+        <div class="two-column">
+            <div>
+                <div class="info-box">
+                    <h3>🍺 KUEMMERLING</h3>
+                    <p><strong>Premium spirits partner</strong><br>
+                    <span style="color: #10b981; font-weight: 700;">300% brand recognition boost</span></p>
+                </div>
+                
+                <div class="info-box">
+                    <h3>👑 KINGRUNNERS</h3>
+                    <p><strong>Entertainment powerhouse</strong><br>
+                    <span style="color: #10b981; font-weight: 700;">500K+ social impressions</span></p>
+                </div>
+            </div>
+            
+            <div>
+                <div class="info-box">
+                    <h3>🍸 CUBANA</h3>
+                    <p><strong>Lifestyle brand leader</strong><br>
+                    <span style="color: #10b981; font-weight: 700;">₦800K direct sales boost</span></p>
+                </div>
+                
+                <div class="info-box">
+                    <h3>🎯 YOUR BRAND NEXT!</h3>
+                    <p><strong>Join the elite circle</strong><br>
+                    <span style="color: #e11d48; font-weight: 700;">Don't miss Lagos' most explosive opportunity</span></p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="contact-info">
+            <h3>🚀 Ready to Dominate Lagos December?</h3>
+            <p style="margin-bottom: 1rem;"><strong>LIMITED SPONSORSHIP SLOTS AVAILABLE!</strong></p>
+            <div class="contact-details">
+                <div class="contact-item">📞 Call: +234 812 461 5767<br><small>HypeMc Yinkiss - Ready to make deals!</small></div>
+                <div class="contact-item">📧 Email: longislanders520@gmail.com<br><small>Get your proposal in 24 hours!</small></div>
+                <div class="contact-item">📱 Follow: @kingrunners<br><small>Exclusive behind-the-scenes content</small></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 6: Contact & Next Steps -->
+    <div class="slide">
+        <h2 class="section-title">Let's Make Magic Happen</h2>
+        
+        <div style="text-align: center; margin-bottom: 3rem;">
+            <h3 style="color: #e11d48; font-size: 2rem; margin-bottom: 1rem;">THE PARTY STARTS WITH OR WITHOUT YOU</h3>
+            <p style="font-size: 1.2rem; color: #64748b;">But it's SO much better when your brand is part of the magic!</p>
+        </div>
+        
+        <div class="stats-grid" style="margin-bottom: 2rem;">
+            <div class="stat-box">
+                <span class="stat-number">48</span>
+                <span class="stat-label">Hours to Decide</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-number">3</span>
+                <span class="stat-label">Title Slots Left</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-number">∞</span>
+                <span class="stat-label">Regret if You Miss</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-number">Dec 6</span>
+                <span class="stat-label">Lagos is Watching</span>
+            </div>
+        </div>
+        
+        <div class="two-column">
+            <div>
+                <div class="info-box">
+                    <h3>📞 INSTANT CONTACT</h3>
+                    <p><strong>Phone:</strong> +234 812 461 5767<br>
+                    <strong>Contact:</strong> HypeMc Yinkiss<br>
+                    <strong>Response:</strong> Guaranteed within hours</p>
+                </div>
+                
+                <div class="info-box">
+                    <h3>📧 EMAIL PROPOSALS</h3>
+                    <p><strong>Email:</strong> longislanders520@gmail.com<br>
+                    <strong>Turnaround:</strong> 24 hours<br>
+                    <strong>Service:</strong> Lightning fast replies</p>
+                </div>
+            </div>
+            
+            <div>
+                <div class="info-box">
+                    <h3>📱 SOCIAL BUZZ</h3>
+                    <p><strong>Instagram:</strong> @kingrunners<br>
+                    <strong>Content:</strong> Exclusive behind-the-scenes<br>
+                    <strong>Updates:</strong> Daily hype building</p>
+                </div>
+                
+                <div class="info-box">
+                    <h3>🎪 EVENT LOCATION</h3>
+                    <p><strong>Venue:</strong> D'Lord's Grill Lounge<br>
+                    <strong>Address:</strong> Maryland, Lagos<br>
+                    <strong>Date:</strong> December 6, 2025</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="contact-info">
+            <h3>🔥 CALL NOW & SECURE YOUR SPOT!</h3>
+            <div style="font-size: 1.1rem; margin-top: 1rem;">
+                <p><strong>Your competitors are already calling...</strong></p>
+                <p><strong>December 6th is coming fast...</strong></p>
+                <p><strong>Lagos is watching...</strong></p>
+            </div>
+            <div style="margin-top: 2rem; font-size: 1.3rem; color: #f59e0b;">
+                <strong>⚠️ Don't miss out on the most talked-about event of the year! ⚠️</strong>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
