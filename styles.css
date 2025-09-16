@@ -1525,22 +1525,31 @@ body {
     align-items: center;
     gap: var(--space-3);
     margin-bottom: var(--space-3);
-    padding: var(--space-2);
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(5px);
+    padding: var(--space-3) var(--space-4);
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
     border-radius: var(--radius-lg);
     transition: var(--transition-base);
+    font-weight: 700;
+    font-size: var(--font-size-base);
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+    border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .benefits-list li:hover {
-    background: rgba(255, 255, 255, 0.2);
-    transform: translateX(5px);
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateX(8px) scale(1.02);
+    border-color: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
 }
 
 .benefits-list i {
     color: var(--accent-color);
-    font-size: var(--font-size-lg);
-    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+    font-size: var(--font-size-xl);
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+    font-weight: 900;
+    min-width: 24px;
+    text-align: center;
 }
 
 .cta-section {
